@@ -1,0 +1,73 @@
+<UserControl x:Class="UpcFight.Views.OperationLogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <Border Style="{StaticResource CardBorder}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 标题栏 -->
+            <Border Grid.Row="0" Background="#21262D" CornerRadius="4" Padding="12,8" Margin="0,0,0,8">
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📋 操作日志" FontSize="14" FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                        <TextBlock Text="  |  记录所有关键操作，用于审计追溯" FontSize="11"
+                                   Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding OperationLogs.Count, StringFormat=共 {0} 条}" 
+                                   FontSize="12" Foreground="{StaticResource TextMuted}"
+                                   VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <Button Content="🗑 清空" Style="{StaticResource BtnGray}"
+                                Command="{Binding ClearOperationLogsCommand}" Height="28"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 日志表格 -->
+            <DataGrid Grid.Row="1"
+                      ItemsSource="{Binding OperationLogs}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserReorderColumns="False"
+                      CanUserResizeRows="False"
+                      SelectionMode="Single"
+                      VirtualizingPanel.IsVirtualizing="True"
+                      EnableRowVirtualization="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="时间" Binding="{Binding TimeStr}" Width="160"/>
+                    <DataGridTemplateColumn Header="类型" Width="70">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding TypeIcon}" Margin="0,0,4,0"/>
+                                    <TextBlock Text="{Binding TypeStr}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="模块" Binding="{Binding Module}" Width="100"/>
+                    <DataGridTextColumn Header="描述" Binding="{Binding Description}" Width="*"/>
+                    <DataGridTextColumn Header="对象" Binding="{Binding TargetName}" Width="120"/>
+                    <DataGridTemplateColumn Header="结果" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ResultStr}">
+                                    <TextBlock.Foreground>
+                                        <SolidColorBrush Color="{Binding ResultColor}"/>
+                                    </TextBlock.Foreground>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="操作员" Binding="{Binding Operator}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Border>
+</UserControl>
